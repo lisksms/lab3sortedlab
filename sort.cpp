@@ -90,3 +90,16 @@ void sort1(int *Mass, int n) {
         }
     }
 }
+
+void sort2(int *Mass, int n) {
+    int temp;
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (Mass[j] < Mass[i]) {
+                temp = Mass[i];
+                Mass[i] = Mass[j];
+                Mass[j] = temp;
+            }
+        }
+    }
+}
