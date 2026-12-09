@@ -79,4 +79,10 @@ int main(void)
     free(work);
     free(base);
     return 0;
+    copy_array(base, work, n);
+    start = clock();
+    sort1(work, n);
+    end = clock();
+    elapsed = (double)(end - start) / CLOCKS_PER_SEC;
+    printf("sort1 time: %f sec\n", elapsed);
 }
