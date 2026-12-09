@@ -116,3 +116,20 @@ void sort3(int *Mass, int n) {
         Mass[j + 1] = temp;
     }
 }
+
+void sort4(int *Mass, int n) {
+    int temp;
+    for (int i = n - 1; i > 0; i--) {
+        int max_index = 0;
+        for (int j = 1; j <= i; j++) {
+            if (Mass[j] > Mass[max_index]) {
+                max_index = j;
+            }
+        }
+        if (max_index != i) {
+            temp = Mass[i];
+            Mass[i] = Mass[max_index];
+            Mass[max_index] = temp;
+        }
+    }
+}
