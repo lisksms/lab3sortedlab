@@ -103,3 +103,16 @@ void sort2(int *Mass, int n) {
         }
     }
 }
+
+void sort3(int *Mass, int n) {
+    int temp;
+    for (int i = 1; i < n; i++) {
+        temp = Mass[i];
+        int j = i - 1;
+        while (j >= 0 && Mass[j] > temp) {
+            Mass[j + 1] = Mass[j];
+            j--;
+        }
+        Mass[j + 1] = temp;
+    }
+}
