@@ -1,0 +1,80 @@
+#include "mylibsort.h"
+#include <stddef.h>
+
+// sort1: первый алгоритм со сбросом i = 0 при обмене
+void sort1(int *Mass, int n)
+{
+    if (Mass == NULL || n <= 1) return;
+
+    int i = 0;
+    while (i < n - 1) {
+        if (Mass[i] > Mass[i + 1]) {
+            int temp = Mass[i];
+            Mass[i] = Mass[i + 1];
+            Mass[i + 1] = temp;
+            i = 0;
+        }
+        else {
+            i++;
+        }
+    }
+}
+
+// sort2: обменная сортировка в том же стиле
+void sort2(int *Mass, int n)
+{
+    if (Mass == NULL || n <= 1) return;
+
+    int i = 0;
+    int swapped = 0;
+    while (i < n - 1) {
+        if (Mass[i] > Mass[i + 1]) {
+            int temp = Mass[i];
+            Mass[i] = Mass[i + 1];
+            Mass[i + 1] = temp;
+            swapped = 1;
+        }
+        i++;
+        if (i == n - 1 && swapped) {
+            i = 0;
+            swapped = 0;
+        }
+    }
+}
+
+// sort3: сортировка вставками
+void sort3(int *Mass, int n)
+{
+    if (Mass == NULL || n <= 1) return;
+
+    for (int i = 0; i < n - 1; i++) {
+        int key = Mass[i + 1];
+        int j = i;
+
+        while (j >= 0 && Mass[j] > key) {
+            Mass[j + 1] = Mass[j];
+            j--;
+        }
+        Mass[j + 1] = key;
+    }
+}
+
+// sort4: сортировка выбором
+void sort4(int *Mass, int n)
+{
+    if (Mass == NULL || n <= 1) return;
+
+    for (int i = n - 1; i > 0; i--) {
+        int max_index = 0;
+
+        for (int j = 1; j <= i; j++) {
+            if (Mass[j] > Mass[max_index]) {
+                max_index = j;
+            }
+        }
+
+        int temp = Mass[i];
+        Mass[i] = Mass[max_index];
+        Mass[max_index] = temp;
+    }
+}
